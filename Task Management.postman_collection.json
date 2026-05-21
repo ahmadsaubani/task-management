@@ -1,0 +1,421 @@
+{
+  "info": {
+    "_postman_id": "001ea0d6-b1f1-4533-8570-808762130f7d",
+    "name": "Task Management",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "5455116"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.environment.set(",
+                  "    \"token\",",
+                  "    response.data.access_token",
+                  ");",
+                  "",
+                  "pm.environment.set(",
+                  "    \"refresh_token\",",
+                  "    response.data.refresh_token",
+                  ");"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "email",
+                  "value": "jeanie.kozey@example.net",
+                  "type": "text",
+                  "uuid": "6140e9cd-0fc6-49b0-a225-42607bfb48d9"
+                },
+                {
+                  "key": "password",
+                  "value": "password",
+                  "type": "text",
+                  "uuid": "6858d7b3-122a-4a1b-8f00-1cf8abdb7b52"
+                }
+              ]
+            },
+            "url": {
+              "raw": "localhost:8000/api/login",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8000/api/user/logout",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "user",
+                "logout"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Refresh token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.environment.set(",
+                  "    \"token\",",
+                  "    response.data.access_token",
+                  ");",
+                  "",
+                  "pm.environment.set(",
+                  "    \"refresh_token\",",
+                  "    response.data.refresh_token",
+                  ");"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "refresh_token",
+                  "value": "{{refresh_token}}",
+                  "type": "text",
+                  "uuid": "314a7405-30c6-44ba-855c-654d4d31c342"
+                }
+              ]
+            },
+            "url": {
+              "raw": "localhost:8000/api/user/refresh",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "user",
+                "refresh"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Tasks",
+      "item": [
+        {
+          "name": "Get All Task By User Login",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8000/api/tasks?status=in_progress&per_page=1&page=1",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "tasks"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "in_progress"
+                },
+                {
+                  "key": "per_page",
+                  "value": "1"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Task By ID",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8000/api/tasks/1",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "tasks",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Task",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "value": "ini test 2",
+                  "description": "255",
+                  "type": "text",
+                  "uuid": "b4d4650c-c900-438f-b2c7-aa18afe25a79"
+                },
+                {
+                  "key": "description",
+                  "value": "",
+                  "type": "text",
+                  "uuid": "cbd7ecba-79b5-413c-9ff9-db137c62455f"
+                },
+                {
+                  "key": "status",
+                  "value": "pending",
+                  "description": "pending, in_progress, completed",
+                  "type": "text",
+                  "uuid": "63c29575-21fd-4222-aa65-3a3985db7afa"
+                },
+                {
+                  "key": "due_date",
+                  "value": "2026-05-21",
+                  "description": "format must be : yyyy-mm-dd",
+                  "type": "text",
+                  "uuid": "2444f1ec-8db6-4620-a6c8-622c5b73d299"
+                }
+              ]
+            },
+            "url": {
+              "raw": "localhost:8000/api/tasks",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "tasks"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Task By ID",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "value": "Ini Laravel 11 ",
+                  "description": "255",
+                  "type": "text",
+                  "uuid": "b4d4650c-c900-438f-b2c7-aa18afe25a79"
+                },
+                {
+                  "key": "description",
+                  "value": "ini deskripsi1",
+                  "type": "text",
+                  "uuid": "cbd7ecba-79b5-413c-9ff9-db137c62455f"
+                },
+                {
+                  "key": "status",
+                  "value": "in_progress",
+                  "description": "pending, in_progress, completed",
+                  "type": "text",
+                  "uuid": "63c29575-21fd-4222-aa65-3a3985db7afa"
+                },
+                {
+                  "key": "due_date",
+                  "value": "2026-05-23",
+                  "description": "format must be : yyyy-mm-dd",
+                  "type": "text",
+                  "uuid": "2444f1ec-8db6-4620-a6c8-622c5b73d299"
+                }
+              ]
+            },
+            "url": {
+              "raw": "localhost:8000/api/tasks/12",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "tasks",
+                "12"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Task By ID",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": []
+            },
+            "url": {
+              "raw": "localhost:8000/api/tasks/12",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "tasks",
+                "12"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
