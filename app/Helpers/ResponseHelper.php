@@ -2,11 +2,11 @@
 
 namespace App\Helpers;
 use Illuminate\Pagination\LengthAwarePaginator;
-
+use Symfony\Component\HttpFoundation\Response;
 
 class ResponseHelper
 {
-    public static function success(string $message, $data = null, int $statusCode = 200)
+    public static function success(string $message, $data = null, int $statusCode = Response::HTTP_OK)
     {
         if ($data instanceof LengthAwarePaginator) {
             return response()->json([
@@ -29,15 +29,15 @@ class ResponseHelper
         ], $statusCode);
     }
 
-    public static function error(string $message, array $errors = [], int $statusCode = 500)
+    public static function error(string $message, array $errors = [], int $statusCode = Response::HTTP_INTERNAL_SERVER_ERROR)
     {
         $isValidHttpCode = $statusCode >= 100 && $statusCode <= 599;
 
-        if (!$isValidHttpCode || $statusCode >= 500) {
+        if (!$isValidHttpCode || $statusCode >= Response::HTTP_INTERNAL_SERVER_ERROR) {
             if (empty($message)) {
                 $message = 'An unexpected error occurred.';
             }
-            $statusCode = 500;
+            $statusCode = Response::HTTP_INTERNAL_SERVER_ERROR;
         }
 
         return response()->json([

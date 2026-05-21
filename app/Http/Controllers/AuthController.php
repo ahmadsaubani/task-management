@@ -10,6 +10,7 @@ use App\Services\AuthService;
 
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Symfony\Component\HttpFoundation\Response;
 
 class AuthController extends Controller
 {
@@ -26,7 +27,7 @@ class AuthController extends Controller
             );
     
             DB::commit();
-            return ResponseHelper::success('Register success', $result, 201);
+            return ResponseHelper::success('Register success', $result, Response::HTTP_CREATED);
         } catch (\Throwable $e) {
             DB::rollBack();
             return ResponseHelper::errorException($e);
@@ -65,7 +66,7 @@ class AuthController extends Controller
         try {
             $result = $this->service->logout($user);
             if (!$result) {
-                throw new \Exception('Logout failed.', 500);
+                throw new \Exception('Logout failed.', Response::HTTP_INTERNAL_SERVER_ERROR);
             }
             DB::commit();
             return ResponseHelper::success('Logout success', []);
